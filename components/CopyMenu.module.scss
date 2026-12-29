@@ -1,0 +1,45 @@
+.menu, .notice {
+  position: fixed;
+  z-index: 20;
+  box-shadow: 0 6px 24px #17172124;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.menu {
+  padding: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+
+  button.copy {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 144px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    outline-offset: -2px;
+    outline-width: 2px;
+    &:disabled { opacity: .45; cursor: default; }
+    &:enabled:hover, &:focus-visible { background: var(--soft); color: var(--accent); }
+  }
+}
+
+.notice {
+  pointer-events: none;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 24px;
+  white-space: nowrap;
+  &:empty { display: none; }
+}
