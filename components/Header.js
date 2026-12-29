@@ -24,12 +24,11 @@ function ThemeToggle() {
   );
 }
 
-export default function Header({ experienceOnly }) {
+export default function Header() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(experienceOnly ? "experience" : "about");
+  const [active, setActive] = useState("about");
 
   useEffect(() => {
-    if (experienceOnly) return;
     const targets = sections.map(name => document.getElementById(name.toLowerCase()));
     function updateActive() {
       const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -45,20 +44,19 @@ export default function Header({ experienceOnly }) {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("hashchange", updateActive);
     };
-  }, [experienceOnly]);
+  }, []);
 
   return (
     <header onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
       <div className="wrap bar">
-        <a className="brand" href={experienceOnly ? "/" : "#about"} onClick={() => setOpen(false)}>
+        <a className="brand" href="#about" onClick={() => setOpen(false)}>
           <span><CodeXml strokeWidth={2.6} size={27}/></span>Chirag Gohil
         </a>
         <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
           {sections.map(label => {
             const id = label.toLowerCase();
-            const prefix = experienceOnly && id !== "experience" ? "/" : "";
             return (
-              <a key={id} href={`${prefix}#${id}`} onClick={() => setOpen(false)}
+              <a key={id} href={`#${id}`} onClick={() => setOpen(false)}
                 aria-current={active === id ? "location" : undefined}>{label}</a>
             );
           })}

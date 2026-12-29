@@ -1,6 +1,6 @@
 # Chirag Gohil — Portfolio
 
-A Next.js and React portfolio with SCSS, Lucide icons and locally served DM Sans and Caveat fonts.
+A Next.js and React portfolio with SCSS, Lucide icons and locally served DM Sans.
 
 ## Local development
 
@@ -14,12 +14,12 @@ Run `npm ci` and `npm run dev`, then open [the home page](http://localhost:3000)
 - **Editorial** highlights the impact of the work using three career metrics.
 - **Terminal** presents the engineering stack as a TypeScript profile.
 
-The comparison pages use `noindex`. The home page and the standalone `/experience` page have no design switcher.
+The comparison pages use `noindex`. The home page has no design switcher. Older links to `/experience` redirect to the home page’s Experience section at `/#experience`.
 
 ## Content
 
 - Edit projects, employment history and skills in `constants/portfolio.js`.
-- Update email, résumé, location and social URLs in `constants/connectLinks.js`.
+- Update email, résumé and social URLs in `constants/connectLinks.js`.
 - Edit the introductions and skills tenure in `components/Portfolio.js`.
 - The portrait is `assets/chirag.png`. Next.js serves responsive versions.
 - Project illustrations in `components/Work.js` use sample graphics. They contain no production data.

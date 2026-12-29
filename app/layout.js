@@ -1,5 +1,4 @@
 import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/caveat";
 import "./globals.scss";
 
 export const metadata = {

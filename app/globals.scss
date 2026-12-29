@@ -47,7 +47,7 @@ header {
   z-index: 5;
   border-bottom: 1px solid var(--line);
 }
-.bar, .brand, .utilities, .bar nav, .pill, .greeting, .actions, .socials, .bottom, .bottom a, .email, .location, .employer {
+.bar, .brand, .utilities, .bar nav, .pill, .greeting, .actions, .socials, .bottom, .bottom a, .email, .employer {
   display: flex;
   align-items: center;
 }
@@ -167,14 +167,14 @@ header {
   border-radius: 10%;
   padding: 5%;
 }
-.location { gap: 1cqw; font: 600 5.3cqw/1 "Caveat Variable", cursive; position: absolute; bottom: 1%; left: 30%; transform: rotate(-5deg); }
-.location svg { width: 4.5cqw; }
-.location:hover { color: var(--accent); }
 .block { border-top: 1px solid var(--line); padding-block: 60px 80px; }
-h2, .experience h1 { font-size: clamp(36px, 3.3vw, 48px); line-height: 1.15; letter-spacing: -.058em; font-weight: 720; }
-h2 span, .experience h1 span { color: var(--accent); }
-.experience article, .skills { display: grid; grid-template-columns: 36% 1fr; gap: 6%; }
+h2 { font-size: clamp(36px, 3.3vw, 48px); line-height: 1.15; letter-spacing: -.058em; font-weight: 720; }
+h2 span { color: var(--accent); }
+.skills { display: grid; grid-template-columns: 36% 1fr; gap: 6%; }
 .experience article {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 28px 6%;
   margin-top: 36px;
   border-top: 1px solid var(--line);
   padding-top: 36px;
@@ -189,12 +189,11 @@ h2 span, .experience h1 span { color: var(--accent); }
 .role {
   line-height: 1.65;
   color: var(--muted);
-  & + & { margin-top: 32px; }
   h4 { color: var(--ink); font-size: 20px; line-height: 1.25; letter-spacing: -.04em; }
   .dates { font-size: 14px; margin: 4px 0 12px; }
   summary { color: var(--accent); font-weight: 650; font-size: 15px; gap: 7px; margin-top: 12px; width: fit-content; }
-  ul { padding-left: 20px; }
-  li + li { margin-top: 8px; }
+  details ul { padding-left: 20px; }
+  details li + li { margin-top: 8px; }
 }
 summary { display: flex; align-items: center; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -234,7 +233,7 @@ footer { background: var(--soft); padding-block: 70px 30px; }
   .hero h1 { font-size: 8.1vw; }
   .hero { column-gap: 1%; }
   .hero .intro { font-size: 16px; }
-  .experience article, .skills { grid-template-columns: 37% 1fr; gap: 4%; }
+  .skills { grid-template-columns: 37% 1fr; gap: 4%; }
 }
 @media (max-width: 740px) {
   .wrap { width: 88%; }
@@ -253,7 +252,7 @@ footer { background: var(--soft); padding-block: 70px 30px; }
   .primary { padding: 14px 19px; font-size: 15px; gap: 10px; }
   .portrait { width: min(100%, 400px); }
   .block { padding: 36px 0 50px; }
-  .experience article, .skills { grid-template-columns: 100%; gap: 24px; }
+  .skills { grid-template-columns: 100%; gap: 24px; }
   .experience article { margin-top: 26px; padding-top: 26px; }
   .employer h3 { font-size: 19px; }
   .role h4, .skills summary { font-size: 18px; }
@@ -261,7 +260,6 @@ footer { background: var(--soft); padding-block: 70px 30px; }
   .email { gap: 7px; font-size: min(4.4vw, 20px); }
   .email svg { width: 19px; }
   .bottom { flex-wrap: wrap; gap: 14px; font-size: 14px; }
-  .bottom .socials { order: 3; width: 100%; }
 }
 @media (max-width: 385px) {
   .bar { width: 94%; }
@@ -274,4 +272,91 @@ footer { background: var(--soft); padding-block: 70px 30px; }
 @media (prefers-reduced-motion: reduce) {
   html, .site .track { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+.role {
+  display: contents;
+  h5 { margin: 0; color: var(--ink); }
+  .roleIntro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    h4 { font-size: 24px; }
+    .dates { margin: 0 0 0 auto; }
+    p:last-child { width: 100%; }
+  }
+  summary { margin-top: 20px; }
+}
+.roleTools h5 {
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  &:not(:first-child) { margin-top: 26px; }
+}
+.roleTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  > span {
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.45;
+    letter-spacing: -.015em;
+  }
+  > span:not(.appTag) { border: 1px solid var(--line); }
+  .appTag {
+    background: var(--soft);
+    color: var(--accent);
+  }
+}
+.responsibilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  > div {
+    padding: 18px 20px;
+    background: color-mix(in srgb, var(--soft) 24%, var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+  }
+  span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+  > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  > div:nth-child(1) span { background: #e6deff; color: #6040c8; }
+  > div:nth-child(2) span { background: #d5ecff; color: #1262a8; }
+  > div:nth-child(3) span { background: #ffe6d1; color: #b64d12; }
+  > div:nth-child(4) span { background: #d3f3e9; color: #087660; }
+  p { font-size: 15px; line-height: 1.55; margin-top: 10px; text-wrap: pretty; }
+}
+@media (min-width: 921px) {
+  .roleIntro, .roleBody { grid-column: 2; }
+}
+@media (max-width: 920px) {
+  .experience article { grid-template-columns: 100%; gap: 22px; }
+  .roleTools h5:not(:first-child) { margin-top: 18px; }
+}
+@media (max-width: 620px) {
+  .role .roleIntro {
+    gap: 6px;
+    h4 { width: 100%; font-size: 21px; }
+    .dates { margin: 0; }
+  }
+  .responsibilities {
+    grid-template-columns: 100%;
+    gap: 10px;
+    > div { padding: 14px 16px; }
+    p { margin-top: 7px; }
+  }
 }

@@ -1,7 +1,5 @@
 import Image from "next/image";
 import portrait from "@/assets/chirag.png";
-import { MapPin } from "lucide-react";
-import { LOCATION_LINK } from "@/constants/connectLinks";
 
 function TechTiles() {
   return (
@@ -37,10 +35,8 @@ export default function Portrait({ decorated = false }) {
           <path d="M102 81 81 68M118 64 103 34M137 53 136 34" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
           <path d="M432 287Q436 310 457 312Q435 315 432 337Q428 315 406 312Q429 308 432 287ZM462 270Q463 282 475 284Q463 286 462 298Q459 286 448 284Q459 282 462 270Z" fill="var(--accent)"/>
           <path transform="translate(-12 24)" d="M44 202Q46 221 63 222Q46 225 44 242Q41 224 25 222Q42 219 44 202Z" fill="currentColor"/>
-          <path d="M323 449q49 7 69-48m-16 9 17-12 4 19" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         <TechTiles />
-        <a className="location" href={LOCATION_LINK} target="_blank" rel="noreferrer"><MapPin size={20}/> Mumbai, India</a>
       </>}
     </div>
   );
