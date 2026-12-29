@@ -5,7 +5,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 body, h1, h2, h3, h4, p, dl, dd, pre { margin: 0; }
 body { font-family: "DM Sans Variable", Arial, sans-serif; }
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-decoration: none; -webkit-touch-callout: none; }
 button { font: inherit; border: none; background: none; padding: 0; color: inherit; }
 a, button, summary { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a, button, svg { transition: color .2s, transform .2s, background-color .2s; }

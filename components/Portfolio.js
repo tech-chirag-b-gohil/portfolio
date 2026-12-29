@@ -6,6 +6,7 @@ import {
 import { EMAIL_LINK, GITHUB_LINK, LINKEDIN_LINK } from "@/constants/connectLinks";
 import { companies, skills } from "@/constants/portfolio";
 import Header from "./Header";
+import CopyMenu from "./CopyMenu";
 import Portrait from "./Portrait";
 import Work from "./Work";
 
@@ -148,6 +149,7 @@ function Experience() {
 export default function Portfolio({ design = "studio" }) {
   return (
     <div className={`site ${design}`}>
+      <CopyMenu />
       <Header />
       <main>
         <Hero design={design} />
