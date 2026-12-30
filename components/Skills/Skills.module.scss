@@ -1,0 +1,9 @@
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 28px;
+  p { color: var(--muted); text-wrap: balance; }
+}

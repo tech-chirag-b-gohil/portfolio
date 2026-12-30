@@ -1,0 +1,10 @@
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  a { display: grid; place-items: center; height: 38px; }
+  span { width: 26px; height: 26px; background: currentColor; }
+  .github { mask: url("/GitHub.svg") center / contain no-repeat; }
+  .linkedin { mask: url("/LinkedIn.svg") center / contain no-repeat; }
+  a:hover { color: var(--accent); transform: translateY(-2px); }
+}

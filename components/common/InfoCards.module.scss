@@ -1,0 +1,41 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  > div {
+    padding: 18px 20px;
+    background: color-mix(in srgb, var(--soft) 24%, var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  h3, h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+  }
+  span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+  > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  > div:nth-child(1) span { background: #e6deff; color: #6040c8; }
+  > div:nth-child(2) span { background: #d5ecff; color: #1262a8; }
+  > div:nth-child(3) span { background: #ffe6d1; color: #b64d12; }
+  > div:nth-child(4) span { background: #d3f3e9; color: #087660; }
+  > div:nth-child(5) span { background: #fbe0ed; color: #a53169; }
+  > div:nth-child(6) span { background: #ffedbf; color: #8a5609; }
+  p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-top: 10px; text-wrap: pretty; }
+}
+
+@media (min-width: 921px) {
+  .threeColumns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .cards {
+    grid-template-columns: 100%;
+    gap: 10px;
+    > div { padding: 14px 16px; }
+    p { margin-top: 7px; }
+  }
+}
