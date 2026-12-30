@@ -1,4 +1,4 @@
-#work { padding-top: 43px; }
+.work { padding-top: 43px; }
 .workTitle {
   display: flex;
   align-items: center;
@@ -23,10 +23,10 @@
   --window: #17172d;
   --copy: white;
 }
-.trade { --panel: #c8f0e5; --window: white; --copy: #123c36; }
-.redis { --panel: #ffdfca; --window: #272333; }
-.console { --panel: #cbe7ff; --window: #152d43; }
-.scope-config {
+.project[data-project="trade"] { --panel: #c8f0e5; --window: white; --copy: #123c36; }
+.project[data-project="redis"] { --panel: #ffdfca; --window: #272333; }
+.project[data-project="console"] { --panel: #cbe7ff; --window: #152d43; }
+.project[data-project="scope-config"] {
   --panel: #f8dfa2;
   --window: white;
   --copy: #302114;
@@ -83,7 +83,6 @@
   i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: currentColor; opacity: .4; }
   i:first-of-type { margin-left: auto; }
 }
-html:has(dialog[open]) { overflow: hidden; }
 .project dialog {
   color: var(--ink);
   border: 0;
@@ -97,7 +96,14 @@ html:has(dialog[open]) { overflow: hidden; }
   button { float: right; }
   h3 { font-size: clamp(26px, 4vw, 35px); letter-spacing: -.05em; margin: 12px 0 20px; }
   p { margin-top: 16px; color: var(--muted); line-height: 1.6; }
-  .eyebrow { color: var(--accent); margin-top: 8px; }
+  .eyebrow {
+    color: var(--accent);
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
   strong { font-size: 18px; }
   ul { display: flex; flex-wrap: wrap; padding: 0; margin: 24px 0 0; list-style: none; gap: 6px; }
   li { font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 8px; background: var(--soft); }
@@ -109,6 +115,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .track { grid-auto-columns: 100%; }
   .workTitle { gap: 6px; margin-bottom: 20px; }
   .workTitle h2 { font-size: min(7.5vw, 36px); }
-  .workTitle .icon { width: 36px; height: 36px; }
-  #work { padding-top: 30px; }
+  .workTitle button { width: 36px; height: 36px; }
+  .work { padding-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
 }

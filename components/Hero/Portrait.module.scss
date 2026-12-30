@@ -1,0 +1,50 @@
+.portrait {
+  width: 100%;
+  aspect-ratio: 500 / 466;
+  position: relative;
+  container-type: inline-size;
+  justify-self: center;
+}
+.cutout {
+  position: absolute;
+  z-index: 1;
+  inset: 6% 11.5% auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 40%, #f5f2ff 0 18%, #cebdff 58%, #aa94fa);
+  img { width: 105%; height: auto; margin: -4% 0 0 -2.5%; display: block; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+}
+.doodles { position: absolute; inset: 0; width: 100%; }
+
+.tile {
+  position: absolute;
+  z-index: 2;
+  width: 14.6%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 26%;
+  box-shadow: 0 14px 28px #2115531c, 0 3px 6px #2115530d, inset 0 0 0 1px #14102208;
+  background: white;
+  svg { width: 66%; }
+}
+.react { left: 3%; top: 23%; transform: rotate(-12deg); width: 16.4%; }
+.python { right: 6%; top: 13%; transform: rotate(12deg); }
+.typescript { left: 12%; top: 70%; transform: rotate(9deg); width: 13%; }
+.typescript b {
+  background: #3178c6;
+  color: white;
+  width: 65%;
+  aspect-ratio: 1;
+  font: bold 5.4cqw/1 Arial, sans-serif;
+  display: grid;
+  place-items: end;
+  border-radius: 10%;
+  padding: 5%;
+}
+
+@media (max-width: 740px) {
+  .portrait { width: min(100%, 400px); }
+}

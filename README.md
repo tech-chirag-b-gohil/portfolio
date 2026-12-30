@@ -6,21 +6,20 @@ A Next.js and React portfolio with SCSS, Lucide icons and locally served DM Sans
 
 Run `npm ci` and `npm run dev`, then open [the home page](http://localhost:3000). Run `npm run lint` and `npm run build` before publishing. The development server uses `.next-dev` so a production build in `.next` can run alongside it.
 
-## Design review
+## Portfolio
 
-[Compare the designs](http://localhost:3000/designs) using the switcher at the bottom of the page. Each design remembers its own theme preference.
+Studio is the only layout. The site follows the device theme until a visitor chooses light or dark mode. The toggle saves that choice for future visits. Old design preview links redirect to the homepage, and `/experience` redirects to `/#experience`.
 
-- **Studio** leads with a portrait and five project write-ups. This is the default at `/`.
-- **Editorial** highlights the impact of the work using three career metrics.
-- **Terminal** presents the engineering stack as a TypeScript profile.
+## Structure
 
-The comparison pages use `noindex`. The home page has no design switcher. Older links to `/experience` redirect to the home page’s Experience section at `/#experience`.
+`app/page.js` assembles the portfolio sections. Each section has a folder under `components/` with its components and SCSS module. Shared components live in `components/common/`. The theme, base styles and shared layout utilities live in `app/globals.scss`.
 
 ## Content
 
-- Edit projects, employment history and skills in `constants/portfolio.js`.
+- Edit selected work in `constants/projects.js`, employment history in `constants/experience.js` and skills in `constants/skills.js`.
 - Update email, résumé and social URLs in `constants/connectLinks.js`.
-- Edit the introductions and skills tenure in `components/Portfolio.js`.
+- Edit the introduction in `components/Hero/Hero.js`.
+- Set `skillStartMonths` in `constants/skills.js` using `YYYY-MM`. The Skills heading shows completed years and updates on the first of each anniversary month (UTC).
 - The portrait is `assets/chirag.png`. Next.js serves responsive versions.
-- Project illustrations in `components/Work.js` use sample graphics. They contain no production data.
+- Project illustrations in `components/Work/previews/` use sample graphics. They contain no production data.
 - The GitHub and LinkedIn SVGs come from the original Material UI icon package. Its license is in `public/social-icons-license.txt`.

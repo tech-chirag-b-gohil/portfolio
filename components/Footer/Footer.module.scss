@@ -1,0 +1,14 @@
+.footer { background: var(--soft); padding-block: 70px 30px; }
+
+.email, .bottom, .bottom a { display: flex; align-items: center; }
+.email { width: fit-content; font-size: clamp(17px, 2vw, 26px); gap: 12px; margin: 22px 0 58px; }
+.email:hover, .bottom a:hover { color: var(--accent); }
+.bottom { border-top: 1px solid var(--line); padding-top: 24px; justify-content: space-between; font-size: 15px; }
+.bottom a { gap: 6px; }
+
+@media (max-width: 740px) {
+  .footer { padding-top: 44px; }
+  .email { gap: 7px; font-size: min(4.4vw, 20px); }
+  .email svg { width: 19px; }
+  .bottom { flex-wrap: wrap; gap: 14px; font-size: 14px; }
+}
